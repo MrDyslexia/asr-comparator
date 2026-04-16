@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Modelos descargados (pesados, se descargan por separado)
+vosk-model-*/
+models/
+*.zip
+
+# Cache de Moonshine (se descarga automáticamente)
+# Ubicado en ~/.cache/moonshine_voice/ — no forma parte del repo
+
+# Misc
+.DS_Store
+.env
+*.log

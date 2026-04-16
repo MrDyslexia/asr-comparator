@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASR Comparator — Moonshine vs Vosk</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ASR Comparator</h1>
+      <p class="subtitle">Transcripcion en tiempo real — multiples modelos en paralelo</p>
+    </header>
+
+    <div class="card">
+      <!-- Status + record -->
+      <div class="top-bar">
+        <div class="status-bar">
+          <span id="dot" class="dot dot--idle"></span>
+          <span id="status-text">Conectando modelos...</span>
+        </div>
+
+        <button id="btn-record" class="btn-record" disabled>
+          <svg id="icon-mic" class="icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8"  y1="23" x2="16" y2="23"/>
+          </svg>
+          <svg id="icon-stop" class="icon hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+          </svg>
+          <span id="btn-label">Grabar</span>
+        </button>
+      </div>
+
+      <!-- Volume meter -->
+      <div class="meter-wrap" id="meter-wrap" aria-hidden="true">
+        <div class="meter-bar"><div id="meter-fill" class="meter-fill"></div></div>
+      </div>
+
+      <!-- Model panels grid -->
+      <div class="models-grid">
+
+        <!-- Moonshine panel -->
+        <div class="model-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-dot" id="dot-moonshine"></span>
+              <span class="panel-title">Moonshine ASR</span>
+              <span class="panel-tag">es</span>
+            </div>
+            <span id="avg-moonshine" class="avg-latency hidden">prom —</span>
+          </div>
+          <div class="transcript-box" id="box-moonshine" role="log" aria-live="polite">
+            <p class="placeholder">Esperando transcripcion...</p>
+          </div>
+        </div>
+
+        <!-- Vosk panel -->
+        <div class="model-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-dot" id="dot-vosk"></span>
+              <span class="panel-title">Vosk ASR</span>
+              <span class="panel-tag">es-0.42</span>
+            </div>
+            <span id="avg-vosk" class="avg-latency hidden">prom —</span>
+          </div>
+          <div class="transcript-box" id="box-vosk" role="log" aria-live="polite">
+            <p class="placeholder">Esperando transcripcion...</p>
+          </div>
+        </div>
+
+      </div><!-- /.models-grid -->
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="btn-clear" class="btn-secondary">Borrar todo</button>
+        <button id="btn-copy"  class="btn-secondary">Copiar todo</button>
+      </div>
+    </div>
+
+    <footer>
+      Powered by
+      <a href="https://github.com/moonshine-ai/moonshine" target="_blank" rel="noopener">Moonshine Voice</a>
+      &amp;
+      <a href="https://alphacephei.com/vosk/" target="_blank" rel="noopener">Vosk</a>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

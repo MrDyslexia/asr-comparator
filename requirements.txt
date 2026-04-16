@@ -1,0 +1,6 @@
+moonshine-voice
+vosk
+fastapi
+uvicorn[standard]
+numpy
+scipy
